@@ -7,91 +7,291 @@
 <meta name="description" content="上海丰谋企业管理有限公司：职业教育与校企合作服务商，旗下产品「生涯坐标仪」（职业测评与求职规划）与「易企通」（在职数据管理）。">
 <style>
   :root{
-    --navy:#12284b; --navy2:#0d1f3c; --gold:#c9a86a; --ink:#1c2733; --mut:#5b6b7c;
-    --bg:#f6f7f9; --card:#ffffff; --line:#e4e8ee; --teal:#0e7a6d;
+    --navy:#0e2242; --navy2:#081831; --navy3:#16305c;
+    --gold:#c9a86a; --gold2:#e6cd93;
+    --ink:#1d2938; --mut:#5b6b7c; --paper:#f7f6f2; --card:#ffffff; --line:#e5e2d9;
+    --teal:#0e7a6d; --teal-bg:#e8f4f1;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
-  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
-  header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:64px 0 52px;text-align:center}
-  .logo-mark{width:84px;height:84px;border-radius:18px;margin:0 auto 18px;background:rgba(255,255,255,.08);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--gold);font-weight:700;letter-spacing:2px}
-  header h1{font-size:31px;font-weight:700;letter-spacing:2px}
-  header .en{font-size:13px;color:#b9c6da;letter-spacing:3px;margin-top:6px;text-transform:uppercase}
-  .tagline{margin-top:16px;font-size:15px;color:#e8edf5}
-  .tagline i{color:var(--gold);font-style:normal;margin:0 6px}
-  section{padding:42px 0 6px}
-  h2{font-size:20px;color:var(--navy);letter-spacing:2px;margin-bottom:18px;padding-left:12px;border-left:4px solid var(--gold)}
-  p.lead{font-size:15.5px;color:#33465e}
-  .product{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 28px;margin-bottom:20px}
-  .product .badge{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;background:var(--navy);border-radius:20px;padding:3px 14px;margin-bottom:12px}
-  .product .badge.teal{background:var(--teal)}
-  .product h3{font-size:23px;color:var(--navy);letter-spacing:1px}
-  .product h3 small{font-size:14px;color:var(--mut);font-weight:400;margin-left:8px;letter-spacing:2px}
-  .product .slogan{font-size:16px;color:#33465e;margin:6px 0 10px;font-weight:600}
-  .product p{font-size:14.5px;color:var(--mut)}
-  .mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
-  .mod{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 10px;text-align:center}
-  .mod b{display:block;font-size:14.5px;color:var(--navy)}
-  .mod span{font-size:12px;color:var(--mut)}
+  html{scroll-behavior:smooth}
+  body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;color:var(--ink);background:var(--paper);line-height:1.75;overflow-x:hidden}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  ::selection{background:var(--gold);color:var(--navy2)}
+
+  /* 顶部滚动进度线 */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:60}
+
+  /* 导航 */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .35s,box-shadow .35s;padding:14px 0}
+  nav.scrolled{background:rgba(8,24,49,.94);box-shadow:0 4px 24px rgba(8,24,49,.35);backdrop-filter:blur(6px)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between}
+  .brand{color:#fff;font-size:17px;font-weight:700;letter-spacing:2px;text-decoration:none}
+  .brand em{font-style:normal;color:var(--gold)}
+  .links a{color:#cdd9ea;text-decoration:none;font-size:14px;margin-left:26px;position:relative;padding:2px 0}
+  .links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--gold);transition:width .3s}
+  .links a:hover{color:#fff}
+  .links a:hover::after{width:100%}
+  @media (max-width:640px){.links a{margin-left:14px;font-size:13px}}
+
+  /* 头图：坐标系 */
+  header{position:relative;background:radial-gradient(1100px 520px at 78% 30%,var(--navy3) 0%,var(--navy) 46%,var(--navy2) 100%);color:#fff;overflow:hidden;padding:138px 0 84px}
+  header::before{content:"";position:absolute;inset:0;background:
+    linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(800px 480px at 70% 40%,#000 30%,transparent 75%);
+            mask-image:radial-gradient(800px 480px at 70% 40%,#000 30%,transparent 75%)}
+  #compass{position:absolute;right:-70px;top:50%;transform:translateY(-50%);width:520px;height:520px;opacity:.9;pointer-events:none}
+  @media (max-width:760px){#compass{width:340px;height:340px;right:-110px;opacity:.55}}
+  .ring{fill:none;stroke:rgba(201,168,106,.5)}
+  .ring-dash{fill:none;stroke:rgba(255,255,255,.28);stroke-dasharray:3 7}
+  .sweep{transform-origin:260px 260px;animation:sweep 9s linear infinite}
+  @keyframes sweep{to{transform:rotate(360deg)}}
+  .spin-slow{transform-origin:260px 260px;animation:sweep 70s linear infinite}
+  .spin-rev{transform-origin:260px 260px;animation:sweep-rev 110s linear infinite}
+  @keyframes sweep-rev{to{transform:rotate(-360deg)}}
+  .pt{opacity:0;animation:ptin .6s ease forwards}
+  .pt circle.core{fill:var(--gold2)}
+  .pt circle.halo{fill:none;stroke:var(--gold);opacity:.7;animation:halo 2.6s ease-out infinite}
+  @keyframes ptin{from{opacity:0}to{opacity:1}}
+  @keyframes halo{0%{r:5;opacity:.8}100%{r:17;opacity:0}}
+  .pt text{fill:#dbe4f2;font-size:13px;letter-spacing:1px}
+  .hero-in{position:relative;z-index:2;max-width:600px}
+  .rise{opacity:0;transform:translateY(22px);animation:rise .8s cubic-bezier(.22,.8,.3,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .d1{animation-delay:.10s}.d2{animation-delay:.24s}.d3{animation-delay:.38s}.d4{animation-delay:.52s}.d5{animation-delay:.68s}
+  header h1{font-size:36px;line-height:1.35;letter-spacing:2px;font-weight:700}
+  header h1 .thin{display:block;font-size:16px;font-weight:400;color:#aebdd6;letter-spacing:4px;margin-top:10px}
+  .hero-lead{margin-top:20px;font-size:16px;color:#e6ecf6;max-width:520px}
+  .hero-btns{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 26px;border-radius:999px;font-size:15px;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s}
+  .btn-gold{background:var(--gold);color:var(--navy2);font-weight:700}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(201,168,106,.35)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.45);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+  .hero-meta{margin-top:34px;font-size:13px;color:#8fa3c0;letter-spacing:1px}
+  .hero-meta b{color:var(--gold2);font-weight:600}
+
+  /* 跑马灯 */
+  .marquee{background:var(--navy2);border-top:1px solid rgba(201,168,106,.35);overflow:hidden;padding:11px 0}
+  .track{display:flex;gap:0;width:max-content;animation:mq 36s linear infinite}
+  .marquee:hover .track{animation-play-state:paused}
+  .track span{color:#b9c7dd;font-size:14px;letter-spacing:3px;padding:0 26px;white-space:nowrap}
+  .track span i{font-style:normal;color:var(--gold);margin-right:26px}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  /* 通用区块 */
+  section{padding:64px 0 8px}
+  h2.sec{font-size:22px;color:var(--navy);letter-spacing:3px;margin-bottom:8px}
+  .sec-sub{font-size:14px;color:var(--mut);margin-bottom:26px}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
+  .reveal.on{opacity:1;transform:none}
+
+  /* 产品 */
+  .product{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px 30px;margin-bottom:22px;position:relative;overflow:hidden;transition:box-shadow .3s,transform .3s}
+  .product::before{content:"";position:absolute;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .6s ease}
+  .product:hover{box-shadow:0 18px 40px rgba(14,34,66,.10);transform:translateY(-3px)}
+  .product:hover::before{width:100%}
+  .p-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .p-head h3{font-size:25px;color:var(--navy);letter-spacing:1px}
+  .p-head .en{font-size:12px;color:var(--mut);letter-spacing:3px}
+  .p-tag{font-size:12px;color:#fff;background:var(--navy);border-radius:999px;padding:3px 13px;letter-spacing:2px}
+  .p-tag.teal{background:var(--teal)}
+  .slogan{font-size:16.5px;font-weight:600;color:#33465e;margin:10px 0 8px}
+  .product p.desc{font-size:14.5px;color:var(--mut);max-width:640px}
+  .howto{margin-top:18px;font-size:13.5px;color:#7a6420;background:#fdf8ec;border:1px dashed var(--gold);border-radius:8px;padding:10px 14px}
+
+  /* 坐标仪：模块页签 */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+  .tab{border:1px solid var(--line);background:var(--paper);color:#33465e;border-radius:999px;padding:7px 18px;font-size:14px;cursor:pointer;font-family:inherit;transition:all .25s}
+  .tab:hover{border-color:var(--gold)}
+  .tab.act{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .tab-panel{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-height:104px}
+  .tab-panel .tp-in{animation:tpin .38s ease}
+  @keyframes tpin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .tab-panel h4{font-size:16px;color:var(--navy);margin-bottom:4px}
+  .tab-panel h4 span{font-size:12.5px;color:var(--gold);font-weight:600;margin-left:10px;letter-spacing:1px}
+  .tab-panel p{font-size:14px;color:var(--mut)}
+
+  /* 易企通：动态看板示意 */
+  .dash{margin-top:20px;background:var(--navy2);border-radius:12px;padding:20px 22px;color:#dbe4f2}
+  .dash-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+  .dash-top .t{font-size:13px;letter-spacing:2px;color:#8fa3c0}
+  .dash-top .total{font-size:14px;color:#8fa3c0}
+  .dash-top .total b{font-size:30px;color:#fff;font-weight:700;margin:0 4px}
+  .bars{margin-top:14px;display:grid;gap:11px}
+  .bar-row{display:grid;grid-template-columns:86px 1fr 52px;align-items:center;gap:12px;font-size:13px}
+  .bar{height:9px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--teal),#35b39e);transition:width 1.2s cubic-bezier(.22,.8,.3,1)}
+  .bar-row .n{text-align:right;color:#fff;font-weight:600}
+  .dash-notes{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+  .note{font-size:12.5px;border-radius:999px;padding:4px 13px;background:rgba(255,255,255,.08);color:#cdd9ea;opacity:0;transform:translateY(6px);transition:all .5s ease}
+  .note.on{opacity:1;transform:none}
+  .note.warn{background:rgba(230,150,60,.18);color:#f2b56b}
+  .dash-cap{margin-top:12px;font-size:11.5px;color:#63769a}
   .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
-  .feat{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13.5px;color:#33465e}
+  .feat{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13.5px;color:#33465e}
   .feat b{color:var(--navy)}
-  .howto{margin-top:16px;font-size:13.5px;color:var(--mut);background:#fdf8ec;border:1px dashed var(--gold);border-radius:8px;padding:10px 14px}
+
+  /* 业务卡片 */
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 20px}
-  .card h3{font-size:16px;color:var(--navy);margin-bottom:8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 22px;transition:transform .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(14,34,66,.09)}
+  .card h3{font-size:16.5px;color:var(--navy);margin-bottom:8px}
   .card p{font-size:14px;color:var(--mut)}
+
+  /* 数据 */
   .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;text-align:center}
-  .fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 8px}
-  .fact b{display:block;font-size:24px;color:var(--navy)}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 8px}
+  .fact b{display:block;font-size:27px;color:var(--navy)}
+  .fact b .gold{color:var(--gold)}
   .fact span{font-size:13px;color:var(--mut)}
-  .founder{display:flex;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 28px;align-items:flex-start}
-  .founder .ava{flex:0 0 74px;width:74px;height:74px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:700;letter-spacing:1px}
-  .founder h3{font-size:18px;color:var(--navy)}
+
+  /* 创始人 */
+  .founder{display:flex;gap:24px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 30px;align-items:flex-start}
+  .founder .ava{flex:0 0 76px;width:76px;height:76px;border-radius:50%;background:var(--navy);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:700;letter-spacing:1px}
+  .founder h3{font-size:18.5px;color:var(--navy)}
   .founder h3 small{font-size:13px;color:var(--mut);font-weight:400;margin-left:8px}
   .founder p{font-size:14.5px;color:var(--mut);margin-top:6px}
-  .contact{background:var(--navy);color:#dbe4f0;border-radius:12px;padding:30px 28px;text-align:center;margin:42px 0 54px}
-  .contact h2{color:#fff;border:none;padding:0}
-  .contact a{color:var(--gold);text-decoration:none;font-size:17px;letter-spacing:1px}
-  .contact p{font-size:13px;color:#93a7c4;margin-top:8px}
-  footer{text-align:center;font-size:12px;color:#9aa7b5;padding:0 0 34px}
-  @media (max-width:560px){header h1{font-size:24px}.founder{flex-direction:column}}
+  @media (max-width:560px){.founder{flex-direction:column}header h1{font-size:28px}}
+
+  /* 联系 */
+  .contact{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#dbe4f0;border-radius:16px;padding:38px 30px;text-align:center;margin:56px 0 54px;position:relative;overflow:hidden}
+  .contact h2{color:#fff;font-size:21px;letter-spacing:3px;margin-bottom:14px}
+  .contact a.mail{color:var(--gold2);text-decoration:none;font-size:19px;letter-spacing:1px;background:linear-gradient(var(--gold2),var(--gold2)) left bottom/0% 2px no-repeat;transition:background-size .4s;padding-bottom:3px}
+  .contact a.mail:hover{background-size:100% 2px}
+  .contact p{font-size:13px;color:#93a7c4;margin-top:12px}
+  footer{text-align:center;font-size:12px;color:#9aa7b5;padding:0 0 36px}
+
+  /* 回到顶部 */
+  #top{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;border:none;background:var(--navy);color:var(--gold2);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 8px 22px rgba(14,34,66,.3);z-index:55}
+  #top.show{opacity:1;pointer-events:auto}
+  #top:hover{transform:translateY(-3px)}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+    .rise,.reveal{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
-<header>
+<div id="progress"></div>
+
+<nav id="nav">
   <div class="wrap">
-    <div class="logo-mark">丰谋</div>
-    <h1>上海丰谋企业管理有限公司</h1>
-    <div class="en">Shanghai Fengmou Enterprise Management Co., Ltd.</div>
-    <div class="tagline">职业教育与校企合作 <i>·</i> 专业共建 <i>·</i> 实习就业安置 <i>·</i> 数字化产品</div>
+    <a class="brand" href="#top-anchor">丰谋 <em>·</em> FENGMOU</a>
+    <div class="links">
+      <a href="#products">产品</a>
+      <a href="#business">业务</a>
+      <a href="#founder">创始人</a>
+      <a href="#contact">联系</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top-anchor">
+  <svg id="compass" viewBox="0 0 520 520" aria-hidden="true">
+    <g class="spin-slow">
+      <circle class="ring" cx="260" cy="260" r="238" stroke-width="1"/>
+      <circle class="ring-dash" cx="260" cy="260" r="212" stroke-width="1"/>
+    </g>
+    <g class="spin-rev">
+      <circle class="ring-dash" cx="260" cy="260" r="168" stroke-width="1"/>
+      <circle class="ring" cx="260" cy="260" r="118" stroke-width="1"/>
+    </g>
+    <line x1="260" y1="8" x2="260" y2="512" stroke="rgba(255,255,255,.14)"/>
+    <line x1="8" y1="260" x2="512" y2="260" stroke="rgba(255,255,255,.14)"/>
+    <g class="sweep">
+      <path d="M260 260 L260 22 A238 238 0 0 1 428 92 Z" fill="rgba(201,168,106,.13)"/>
+      <line x1="260" y1="260" x2="260" y2="22" stroke="rgba(201,168,106,.65)" stroke-width="1.5"/>
+    </g>
+    <g class="pt" style="animation-delay:1.0s">
+      <circle class="halo" cx="356" cy="188" r="5"/><circle class="core" cx="356" cy="188" r="4.5"/>
+      <text x="368" y="184">上海</text><text x="368" y="202" style="fill:#8fa3c0;font-size:11px">总部</text>
+    </g>
+    <g class="pt" style="animation-delay:1.7s">
+      <circle class="halo" cx="300" cy="128" r="5"/><circle class="core" cx="300" cy="128" r="4.5"/>
+      <text x="312" y="124">苏州</text><text x="312" y="142" style="fill:#8fa3c0;font-size:11px">安置重点</text>
+    </g>
+    <g class="pt" style="animation-delay:2.4s">
+      <circle class="halo" cx="392" cy="298" r="5"/><circle class="core" cx="392" cy="298" r="4.5"/>
+      <text x="404" y="294">昆山</text><text x="404" y="312" style="fill:#8fa3c0;font-size:11px">安置重点</text>
+    </g>
+    <g class="pt" style="animation-delay:3.1s">
+      <circle class="halo" cx="238" cy="392" r="5"/><circle class="core" cx="238" cy="392" r="4.5"/>
+      <text x="250" y="388">宁波</text><text x="250" y="406" style="fill:#8fa3c0;font-size:11px">安置重点</text>
+    </g>
+    <circle cx="260" cy="260" r="5" fill="#e6cd93"/>
+    <circle cx="260" cy="260" r="11" fill="none" stroke="rgba(230,205,147,.6)"/>
+  </svg>
+
+  <div class="wrap">
+    <div class="hero-in">
+      <h1 class="rise d1">上海丰谋企业管理有限公司<span class="thin">SHANGHAI FENGMOU ENTERPRISE MANAGEMENT</span></h1>
+      <p class="hero-lead rise d2">做职业教育与校企合作近二十年：把学校的人才送到企业的岗位上，再把这件事沉淀成两款数字化产品。</p>
+      <div class="hero-btns rise d3">
+        <a class="btn btn-gold" href="#products">看两款产品</a>
+        <a class="btn btn-ghost" href="#contact">联系我们</a>
+      </div>
+      <div class="hero-meta rise d4">合作企业 <b>40+ 家</b> ｜ 学校资源 <b>覆盖多省</b> ｜ 安置重点 <b>昆山 · 苏州 · 宁波</b></div>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
-  <section>
-    <h2>我们的产品</h2>
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="track">
+    <span>电子制造<i>·</i></span><span>汽车电子<i>·</i></span><span>新能源汽车<i>·</i></span><span>FPC 柔性电路<i>·</i></span><span>齿科义齿<i>·</i></span><span>工业机器人<i>·</i></span><span>专业共建<i>·</i></span><span>订单班<i>·</i></span><span>顶岗实习<i>·</i></span><span>就业安置<i>·</i></span>
+  </div>
+</div>
 
-    <div class="product">
-      <span class="badge">产品一 · 职业测评</span>
-      <h3>生涯坐标仪<small>CAREER COMPASS</small></h3>
-      <div class="slogan">给每位毕业生一张属于自己的职业地图</div>
-      <p>面向应届毕业生与职业院校学生的职业测评与求职规划工具（微信小程序）。用科学测评回答三个问题：我适合去哪座城市、我适合做什么、我该怎么准备求职。已在高校试点使用，帮助学生把「毕业去哪儿」从凭感觉变成有依据。</p>
-      <div class="mods">
-        <div class="mod"><b>城市匹配</b><span>20 题 · 33 座城市</span></div>
-        <div class="mod"><b>职业优势</b><span>24 题 · 找到长板</span></div>
-        <div class="mod"><b>性格画像</b><span>20 题 · 深度报告</span></div>
-        <div class="mod"><b>简历打分</b><span>免费评分与优化</span></div>
-        <div class="mod"><b>面试陪练</b><span>6 题模拟面试</span></div>
+<main class="wrap">
+  <section id="products">
+    <h2 class="sec reveal">我们的产品</h2>
+    <p class="sec-sub reveal">一款帮学生找到方向，一款帮机构管好在职的人。</p>
+
+    <div class="product reveal">
+      <div class="p-head">
+        <span class="p-tag">产品一 · 职业测评</span>
+        <h3>生涯坐标仪</h3><span class="en">CAREER COMPASS</span>
       </div>
+      <div class="slogan">给每位毕业生一张属于自己的职业地图</div>
+      <p class="desc">面向应届毕业生与职业院校学生的职业测评与求职规划工具（微信小程序）。用科学测评回答三个问题：我适合去哪座城市、我适合做什么、我该怎么准备求职。已在高校试点使用，帮助学生把「毕业去哪儿」从凭感觉变成有依据。点下面的模块，可以逐个看它测什么：</p>
+      <div class="tabs" id="tabs">
+        <button class="tab act" data-k="city">城市匹配</button>
+        <button class="tab" data-k="strength">职业优势</button>
+        <button class="tab" data-k="persona">性格画像</button>
+        <button class="tab" data-k="resume">简历打分</button>
+        <button class="tab" data-k="interview">面试陪练</button>
+      </div>
+      <div class="tab-panel"><div class="tp-in" id="tp"></div></div>
       <div class="howto">使用方式：微信搜索小程序「生涯坐标仪」即可开始测评，基础功能免费。</div>
     </div>
 
-    <div class="product">
-      <span class="badge teal">产品二 · 企业服务</span>
-      <h3>易企通<small>YIQITONG</small></h3>
+    <div class="product reveal">
+      <div class="p-head">
+        <span class="p-tag teal">产品二 · 企业服务</span>
+        <h3>易企通</h3><span class="en">YIQITONG</span>
+      </div>
       <div class="slogan">在职数据管理专家</div>
-      <p>面向中小人力资源公司、劳务派遣公司与实习生安置代理机构的在职数据管理工具。员工在哪个企业、哪个驻点、每天在职多少人，不再靠微信群接龙和 Excel 拼表：一线驻点每日上报，总部看板实时汇总，对账导出一键完成。</p>
+      <p class="desc">面向中小人力资源公司、劳务派遣公司与实习生安置代理机构的在职数据管理工具。员工在哪个企业、哪个驻点、每天在职多少人，不再靠微信群接龙和 Excel 拼表：一线驻点每日上报，总部看板实时汇总，对账导出一键完成。</p>
+      <div class="dash" id="dash">
+        <div class="dash-top">
+          <span class="t">今日在职看板 · 示意</span>
+          <span class="total">在职总人数<b id="totalNum">0</b>人</span>
+        </div>
+        <div class="bars">
+          <div class="bar-row"><span>昆山驻点</span><div class="bar"><i data-w="88"></i></div><span class="n" data-n="412">0</span></div>
+          <div class="bar-row"><span>苏州驻点</span><div class="bar"><i data-w="72"></i></div><span class="n" data-n="338">0</span></div>
+          <div class="bar-row"><span>宁波驻点</span><div class="bar"><i data-w="54"></i></div><span class="n" data-n="256">0</span></div>
+        </div>
+        <div class="dash-notes">
+          <span class="note" data-delay="500">✓ 今日日报已全部上报</span>
+          <span class="note warn" data-delay="1100">! 苏州驻点在职波动，留意流失</span>
+          <span class="note" data-delay="1700">✓ 本月对账表已导出</span>
+        </div>
+        <div class="dash-cap">看板为功能示意，数字为演示数据；正式版显示贵公司的真实在职数据。</div>
+      </div>
       <div class="feats">
         <div class="feat"><b>驻点日报</b> · 一线每日上报在职人数与异动</div>
         <div class="feat"><b>数据看板</b> · 各企业、各驻点在职情况一屏看清</div>
@@ -102,18 +302,19 @@
     </div>
   </section>
 
-  <section>
-    <h2>公司业务</h2>
+  <section id="business">
+    <h2 class="sec reveal">公司业务</h2>
+    <p class="sec-sub reveal">产品之外，丰谋的主业是把校企合作一件件落到地。</p>
     <div class="cards">
-      <div class="card">
+      <div class="card reveal">
         <h3>职业院校专业共建</h3>
         <p>与职业院校共建专业方向，派驻教师进校授课（如工业机器人等方向），把企业真实岗位标准带进课堂。</p>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <h3>实习与就业安置</h3>
         <p>对接长三角制造企业，组织订单班、顶岗实习与就业安置，重点行业包括电子制造、汽车电子、新能源汽车、FPC 等，安置重点在昆山、苏州、宁波。</p>
       </div>
-      <div class="card">
+      <div class="card reveal">
         <h3>数字化产品</h3>
         <p>把多年校企合作与人力资源服务经验沉淀为工具产品：生涯坐标仪服务学生端，易企通服务机构端。</p>
       </div>
@@ -121,18 +322,18 @@
   </section>
 
   <section>
-    <h2>合作网络</h2>
+    <h2 class="sec reveal">合作网络</h2>
     <div class="facts">
-      <div class="fact"><b>近 20 年</b><span>职业教育与校企合作从业</span></div>
-      <div class="fact"><b>40+ 家</b><span>合作企业网络</span></div>
-      <div class="fact"><b>多省</b><span>职业院校学校资源</span></div>
-      <div class="fact"><b>长三角</b><span>昆山 · 苏州 · 宁波安置重点</span></div>
+      <div class="fact reveal"><b>近 <span class="gold" data-count="20">0</span> 年</b><span>职业教育与校企合作从业</span></div>
+      <div class="fact reveal"><b><span class="gold" data-count="40">0</span>+ 家</b><span>合作企业网络</span></div>
+      <div class="fact reveal"><b>多省</b><span>职业院校学校资源</span></div>
+      <div class="fact reveal"><b>长三角</b><span>昆山 · 苏州 · 宁波安置重点</span></div>
     </div>
   </section>
 
-  <section>
-    <h2>创始人</h2>
-    <div class="founder">
+  <section id="founder">
+    <h2 class="sec reveal">创始人</h2>
+    <div class="founder reveal">
       <div class="ava">常俣</div>
       <div>
         <h3>常俣<small>Andrew Chiong · 法定代表人</small></h3>
@@ -141,13 +342,100 @@
     </div>
   </section>
 
-  <div class="contact">
+  <div class="contact reveal" id="contact">
     <h2>联系我们</h2>
-    <a href="mailto:andrew.fengmou@gmail.com">andrew.fengmou@gmail.com</a>
+    <a class="mail" href="mailto:andrew.fengmou@gmail.com">andrew.fengmou@gmail.com</a>
     <p>校企合作、产品试用与商务洽谈，欢迎邮件联系 · 上海市嘉定区嘉行公路 3188 号 8 幢 JT2387 室</p>
   </div>
 </main>
 
 <footer>© 2026 上海丰谋企业管理有限公司 · andrew23.dpdns.org</footer>
+<button id="top" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* 导航与进度线 */
+  var nav = document.getElementById("nav"), prog = document.getElementById("progress"), topBtn = document.getElementById("top");
+  function onScroll(){
+    var y = window.scrollY || 0;
+    nav.classList.toggle("scrolled", y > 30);
+    topBtn.classList.toggle("show", y > 500);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  topBtn.addEventListener("click", function(){ window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"}); });
+
+  /* 跑马灯复制一份实现无缝滚动 */
+  var track = document.getElementById("track");
+  track.innerHTML += track.innerHTML;
+
+  /* 滚动显现 */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("on"); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+  /* 数字滚动 */
+  function countUp(el, target, dur, done){
+    if(reduce){ el.textContent = target; if(done) done(); return; }
+    var t0 = null;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * e);
+      if(p < 1) requestAnimationFrame(step); else if(done) done();
+    }
+    requestAnimationFrame(step);
+  }
+  var io2 = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){ countUp(e.target, parseInt(e.target.dataset.count, 10), 1200); io2.unobserve(e.target); }
+    });
+  }, {threshold:.5});
+  document.querySelectorAll("[data-count]").forEach(function(el){ io2.observe(el); });
+
+  /* 坐标仪模块页签 */
+  var DATA = {
+    city:     {t:"城市匹配", meta:"20 题 · 约 3 分钟", d:"从生活成本、离家距离、气候饮食、发展机会等维度，把你的偏好和 33 座城市逐项对齐，给出最适合你起步的城市排序，而不是一句「去大城市」了事。"},
+    strength: {t:"职业优势", meta:"24 题 · 约 4 分钟", d:"测的不是你会什么，而是你在哪类工作上最容易做出成绩：动手型、沟通型、钻研型、组织型……找到自己的长板，求职时才知道往哪个岗位使劲。"},
+    persona:  {t:"性格画像", meta:"20 题 · 约 3 分钟", d:"给出你的性格画像与深度报告：做事风格、协作偏好、适合的工作氛围。面试被问「介绍一下你自己」时，这份报告就是现成的答稿。"},
+    resume:   {t:"简历打分", meta:"免费评分 · 可深度优化", d:"上传简历立即评分，指出空话、缺数据、没重点的问题在哪；需要时可做深度优化，把校园经历翻译成企业看得懂的表达。"},
+    interview:{t:"面试陪练", meta:"6 题 · 约 10 分钟", d:"按真实面试节奏出题，练完给反馈：哪句答得空、哪个例子该换。正式面试前先在这里紧张一遍，别拿真机会练手。"}
+  };
+  var tp = document.getElementById("tp");
+  function render(k){
+    var m = DATA[k];
+    tp.innerHTML = "<h4>" + m.t + "<span>" + m.meta + "</span></h4><p>" + m.d + "</p>";
+    tp.classList.remove("tp-in"); void tp.offsetWidth; tp.classList.add("tp-in");
+  }
+  render("city");
+  document.getElementById("tabs").addEventListener("click", function(ev){
+    var b = ev.target.closest(".tab"); if(!b) return;
+    document.querySelectorAll(".tab").forEach(function(t){ t.classList.remove("act"); });
+    b.classList.add("act"); render(b.dataset.k);
+  });
+
+  /* 易企通看板动画 */
+  var dash = document.getElementById("dash"), dashDone = false;
+  var io3 = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting || dashDone) return;
+      dashDone = true;
+      var total = document.getElementById("totalNum");
+      countUp(total, 1006, 1400);
+      dash.querySelectorAll(".bar i").forEach(function(bar){ bar.style.width = bar.dataset.w + "%"; });
+      dash.querySelectorAll(".bar-row .n").forEach(function(n){ countUp(n, parseInt(n.dataset.n, 10), 1400); });
+      dash.querySelectorAll(".note").forEach(function(n){
+        setTimeout(function(){ n.classList.add("on"); }, reduce ? 0 : parseInt(n.dataset.delay, 10));
+      });
+      io3.unobserve(dash);
+    });
+  }, {threshold:.35});
+  io3.observe(dash);
+})();
+</script>
 </body>
 </html>
